@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 /** Проверки разбора параметра приоритета и сохранения причины исключения. */
 class TaskPriorityParserTest {
@@ -32,5 +33,14 @@ class TaskPriorityParserTest {
         assertNotNull(exception.getCause());
         assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
         assertEquals("URGENT", exception.getSuppliedValue());
+    }
+
+    @Test
+    void blankPriorityIsRejectedWithCause() {
+        // строка из пробелов - это тоже неверный приоритет, а не NORMAL
+        InvalidTaskPriorityException ex = assertThrows(
+                InvalidTaskPriorityException.class,
+                () -> parser.parse("   "));
+        assertInstanceOf(IllegalArgumentException.class, ex.getCause());
     }
 }
