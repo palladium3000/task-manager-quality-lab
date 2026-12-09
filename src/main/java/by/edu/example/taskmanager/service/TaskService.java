@@ -38,6 +38,7 @@ public class TaskService {
         }
 
         log.debug("Creating task: priority={}", priority);
+        System.out.println("Creating task " + title); // временный дефект для проверки quality gate
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
         TaskPriority effectivePriority = priority == null ? TaskPriority.NORMAL : priority;
